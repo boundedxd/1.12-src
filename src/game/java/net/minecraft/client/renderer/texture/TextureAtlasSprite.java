@@ -10,6 +10,7 @@ import net.lax1dude.eaglercraft.HString;
 import net.lax1dude.eaglercraft.internal.IFramebufferGL;
 import net.lax1dude.eaglercraft.minecraft.TextureAnimationCache;
 import net.lax1dude.eaglercraft.opengl.ImageData;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.IResource;
 import net.minecraft.client.resources.data.AnimationFrame;
 import net.minecraft.client.resources.data.AnimationMetadataSection;
@@ -175,6 +176,12 @@ public class TextureAtlasSprite {
 		if (animationCache == null) {
 			throw new IllegalStateException("Animation cache for '" + this.iconName + "' was never baked!");
 		}
+		
+		// Check if this is a water animation and if water particle animation is disabled
+		if (this.iconName.contains("water") && !Minecraft.getMinecraft().gameSettings.waterParticleAnimation) {
+			return;
+		}
+		
 		++this.tickCounter;
 
 		if (this.tickCounter >= this.animationMetadata.getFrameTimeSingle(this.frameCounter)) {

@@ -132,6 +132,7 @@ public class GameSettings {
 	public KeyBinding keyBindTogglePerspective = new KeyBinding("key.togglePerspective", 63, "key.categories.misc");
 	public KeyBinding keyBindSmoothCamera = new KeyBinding("key.smoothCamera", 0, "key.categories.misc");
 	public KeyBinding keyBindSpectatorOutlines = new KeyBinding("key.spectatorOutlines", 0, "key.categories.misc");
+	public KeyBinding keyBindPerformance = new KeyBinding("key.performance", 54, "key.categories.misc");
 	public KeyBinding field_194146_ao = new KeyBinding("key.advancements", 38, "key.categories.misc");
 	public KeyBinding[] keyBindsHotbar = new KeyBinding[] {
 			new KeyBinding("key.hotbar.1", 2, "key.categories.inventory"),
@@ -188,6 +189,11 @@ public class GameSettings {
 	public boolean hudFps = true;
 	public boolean hudCoords = true;
 	public boolean fog = true;
+	public boolean lighting = true;
+	public boolean blur = true;
+	public boolean optimizeSlabs = false;
+	public boolean waterParticleAnimation = true;
+	public boolean disableAllParticles = false;
 	
 	public boolean customItemsOF = true;
 
@@ -198,7 +204,7 @@ public class GameSettings {
 						this.keyBindDrop, this.keyBindInventory, this.keyBindChat, this.keyBindPlayerList,
 						this.keyBindPickBlock, this.keyBindCommand, this.keyBindScreenshot,
 						this.keyBindTogglePerspective, this.keyBindSmoothCamera, this.keyBindSpectatorOutlines,
-						this.keyBindSwapHands, this.field_193629_ap, this.field_193630_aq, this.field_194146_ao },
+						this.keyBindSwapHands, this.field_193629_ap, this.field_193630_aq, this.field_194146_ao, this.keyBindPerformance },
 				this.keyBindsHotbar);
 		this.difficulty = EnumDifficulty.NORMAL;
 		this.lastServer = "";
@@ -218,7 +224,7 @@ public class GameSettings {
 						this.keyBindDrop, this.keyBindInventory, this.keyBindChat, this.keyBindPlayerList,
 						this.keyBindPickBlock, this.keyBindCommand, this.keyBindScreenshot,
 						this.keyBindTogglePerspective, this.keyBindSmoothCamera, this.keyBindSpectatorOutlines,
-						this.keyBindSwapHands, this.field_193629_ap, this.field_193630_aq, this.field_194146_ao },
+						this.keyBindSwapHands, this.field_193629_ap, this.field_193630_aq, this.field_194146_ao, this.keyBindPerformance },
 				this.keyBindsHotbar);
 		this.difficulty = EnumDifficulty.NORMAL;
 		this.lastServer = "";
@@ -481,6 +487,27 @@ public class GameSettings {
 		if (settingsOption == GameSettings.Options.FOG) {
 			this.fog = !this.fog;
 		}
+
+		if (settingsOption == GameSettings.Options.LIGHTING) {
+			this.lighting = !this.lighting;
+		}
+
+		if (settingsOption == GameSettings.Options.BLUR) {
+			this.blur = !this.blur;
+		}
+		
+		if (settingsOption == GameSettings.Options.OPTIMIZE_SLABS) {
+			this.optimizeSlabs = !this.optimizeSlabs;
+			this.mc.renderGlobal.loadRenderers();
+		}
+		
+		if (settingsOption == GameSettings.Options.WATER_PARTICLE_ANIMATION) {
+			this.waterParticleAnimation = !this.waterParticleAnimation;
+		}
+		
+		if (settingsOption == GameSettings.Options.DISABLE_ALL_PARTICLES) {
+			this.disableAllParticles = !this.disableAllParticles;
+		}
 		
 		if (settingsOption == GameSettings.Options.OF_CUSTOM_ITEMS) {
 			this.customItemsOF = !this.customItemsOF;
@@ -562,6 +589,16 @@ public class GameSettings {
 			return this.hudFps;
 		case FOG:
 			return this.fog;
+		case LIGHTING:
+			return this.lighting;
+		case BLUR:
+			return this.blur;
+		case OPTIMIZE_SLABS:
+			return this.optimizeSlabs;
+		case WATER_PARTICLE_ANIMATION:
+			return this.waterParticleAnimation;
+		case DISABLE_ALL_PARTICLES:
+			return this.disableAllParticles;
 		case OF_CUSTOM_ITEMS:
 			return this.customItemsOF;
 		default:
@@ -974,10 +1011,26 @@ public class GameSettings {
 						this.fog = "true".equals(s2);
 					}
 					
-					if ("customItemsOF".equals(s1)) {
-						this.customItemsOF = "true".equals(s2);
+					if ("lighting".equals(s1)) {
+						this.lighting = "true".equals(s2);
 					}
-					
+				
+				if ("blur".equals(s1)) {
+					this.blur = "true".equals(s2);
+				}
+				
+				if ("optimizeSlabs".equals(s1)) {
+					this.optimizeSlabs = "true".equals(s2);
+				}
+				
+				if ("waterParticleAnimation".equals(s1)) {
+					this.waterParticleAnimation = "true".equals(s2);
+				}
+				
+				if ("disableAllParticles".equals(s1)) {
+					this.disableAllParticles = "true".equals(s2);
+				}
+
 					for (KeyBinding keybinding : this.keyBindings) {
 						if (s1.equals("key_" + keybinding.getKeyDescription())) {
 							keybinding.setKeyCode(Integer.parseInt(s2));
@@ -1124,6 +1177,11 @@ public class GameSettings {
 			printwriter.println("hudFps:" + this.hudFps);
 			printwriter.println("hudCoords:" + this.hudCoords);
 			printwriter.println("fog:" + this.fog);
+			printwriter.println("lighting:" + this.lighting);
+			printwriter.println("blur:" + this.blur);
+			printwriter.println("optimizeSlabs:" + this.optimizeSlabs);
+			printwriter.println("waterParticleAnimation:" + this.waterParticleAnimation);
+			printwriter.println("disableAllParticles:" + this.disableAllParticles);
 			printwriter.println("customItemsOF:" + this.customItemsOF);
 
 			for (KeyBinding keybinding : this.keyBindings) {
@@ -1250,6 +1308,11 @@ public class GameSettings {
 		HUD_FPS("options.hud.fps", false, true),
 		HUD_COORDS("options.hud.coords", false, true),
 		FOG("options.fog", false, true),
+		LIGHTING("options.lighting", false, true),
+		BLUR("options.blur", false, true),
+		OPTIMIZE_SLABS("options.optimizeSlabs", false, true),
+		WATER_PARTICLE_ANIMATION("options.waterParticleAnimation", false, true),
+		DISABLE_ALL_PARTICLES("options.disableAllParticles", false, true),
 		OF_CUSTOM_ITEMS("options.customItemsOF", false, true);
 
 		// NARRATOR("options.narrator", false, false),

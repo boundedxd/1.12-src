@@ -498,44 +498,47 @@ public abstract class GuiScreen extends Gui implements GuiYesNoCallback {
 
 	public void drawWorldBackground(int tint) {
 		if (this.mc.world != null) {
-			boolean ingame = isPartOfPauseMenu();
-			ResourceLocation loc = (ingame && PauseMenuCustomizeState.icon_background_pause != null)
-					? PauseMenuCustomizeState.icon_background_pause
-					: PauseMenuCustomizeState.icon_background_all;
-			float aspect = (ingame && PauseMenuCustomizeState.icon_background_pause != null)
-					? 1.0f / PauseMenuCustomizeState.icon_background_pause_aspect
-					: 1.0f / PauseMenuCustomizeState.icon_background_all_aspect;
-			if (loc != null) {
-				GlStateManager.disableLighting();
-				GlStateManager.disableFog();
-				GlStateManager.enableBlend();
-				GlStateManager.disableAlpha();
-				GlStateManager.enableTexture2D();
-				GlStateManager.tryBlendFuncSeparate(RealOpenGLEnums.GL_SRC_ALPHA, RealOpenGLEnums.GL_ONE_MINUS_SRC_ALPHA, 1, 0);
-				Tessellator tessellator = Tessellator.getInstance();
-				WorldRenderer worldrenderer = tessellator.getWorldRenderer();
-				this.mc.getTextureManager().bindTexture(loc);
-				GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-				float f = 64.0F;
-				worldrenderer.begin(7, DefaultVertexFormats.POSITION_TEX_COLOR);
-				worldrenderer.pos(0.0D, (double) this.height, 0.0D).tex(0.0D, (double) ((float) this.height / f))
-						.color(64, 64, 64, 192).endVertex();
-				worldrenderer.pos((double) this.width, (double) this.height, 0.0D)
-						.tex((double) ((float) this.width / f * aspect), (double) ((float) this.height / f))
-						.color(64, 64, 64, 192).endVertex();
-				worldrenderer.pos((double) this.width, 0.0D, 0.0D)
-						.tex((double) ((float) this.width / f * aspect), (double) 0).color(64, 64, 64, 192).endVertex();
-				worldrenderer.pos(0.0D, 0.0D, 0.0D).tex(0.0D, (double) 0).color(64, 64, 64, 192).endVertex();
-				tessellator.draw();
-				GlStateManager.enableAlpha();
-			} else {
-				this.drawGradientRect(0, 0, this.width, this.height, -1072689136, -804253680);
+			if (this.mc.gameSettings.blur) {
+				boolean ingame = isPartOfPauseMenu();
+				ResourceLocation loc = (ingame && PauseMenuCustomizeState.icon_background_pause != null)
+						? PauseMenuCustomizeState.icon_background_pause
+						: PauseMenuCustomizeState.icon_background_all;
+				float aspect = (ingame && PauseMenuCustomizeState.icon_background_pause != null)
+						? 1.0f / PauseMenuCustomizeState.icon_background_pause_aspect
+						: 1.0f / PauseMenuCustomizeState.icon_background_all_aspect;
+				if (loc != null) {
+					GlStateManager.disableLighting();
+					GlStateManager.disableFog();
+					GlStateManager.enableBlend();
+					GlStateManager.disableAlpha();
+					GlStateManager.enableTexture2D();
+					GlStateManager.tryBlendFuncSeparate(RealOpenGLEnums.GL_SRC_ALPHA, RealOpenGLEnums.GL_ONE_MINUS_SRC_ALPHA, 1, 0);
+					Tessellator tessellator = Tessellator.getInstance();
+					WorldRenderer worldrenderer = tessellator.getWorldRenderer();
+					this.mc.getTextureManager().bindTexture(loc);
+					GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+					float f = 64.0F;
+					worldrenderer.begin(7, DefaultVertexFormats.POSITION_TEX_COLOR);
+					worldrenderer.pos(0.0D, (double) this.height, 0.0D).tex(0.0D, (double) ((float) this.height / f))
+							.color(64, 64, 64, 192).endVertex();
+					worldrenderer.pos((double) this.width, (double) this.height, 0.0D)
+							.tex((double) ((float) this.width / f * aspect), (double) ((float) this.height / f))
+							.color(64, 64, 64, 192).endVertex();
+					worldrenderer.pos((double) this.width, 0.0D, 0.0D)
+							.tex((double) ((float) this.width / f * aspect), (double) 0).color(64, 64, 64, 192).endVertex();
+					worldrenderer.pos(0.0D, 0.0D, 0.0D).tex(0.0D, (double) 0).color(64, 64, 64, 192).endVertex();
+					tessellator.draw();
+					GlStateManager.enableAlpha();
+				} else {
+					this.drawGradientRect(0, 0, this.width, this.height, -1072689136, -804253680);
+				}
 			}
 			if (!(this instanceof GuiScreenServerInfo)) {
-				loc = (ingame && PauseMenuCustomizeState.icon_watermark_pause != null)
+				boolean ingame = isPartOfPauseMenu();
+				ResourceLocation loc = (ingame && PauseMenuCustomizeState.icon_watermark_pause != null)
 						? PauseMenuCustomizeState.icon_watermark_pause
 						: PauseMenuCustomizeState.icon_watermark_all;
-				aspect = (ingame && PauseMenuCustomizeState.icon_watermark_pause != null)
+				float aspect = (ingame && PauseMenuCustomizeState.icon_watermark_pause != null)
 						? PauseMenuCustomizeState.icon_watermark_pause_aspect
 						: PauseMenuCustomizeState.icon_watermark_all_aspect;
 				if (loc != null) {

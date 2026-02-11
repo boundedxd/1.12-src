@@ -157,7 +157,9 @@ public class ParticleManager {
 	}
 
 	public void addEffect(Particle effect) {
-		this.queueEntityFX.add(effect);
+		if (!this.mc.gameSettings.disableAllParticles) {
+			this.queueEntityFX.add(effect);
+		}
 	}
 
 	public void updateEffects() {

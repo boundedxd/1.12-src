@@ -52,6 +52,7 @@ import net.minecraft.client.gui.GuiIngame;
 import net.minecraft.client.gui.GuiIngameMenu;
 import net.minecraft.client.gui.GuiMainMenu;
 import net.minecraft.client.gui.GuiMultiplayer;
+import net.minecraft.client.gui.GuiPerformanceSettings;
 import net.minecraft.client.gui.GuiNewChat;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiSleepMP;
@@ -1587,6 +1588,10 @@ public class Minecraft implements IThreadListener {
 
 		while (this.gameSettings.field_194146_ao.isPressed()) {
 			this.displayGuiScreen(new GuiScreenAdvancements(this.player.connection.func_191982_f()));
+		}
+
+		while (this.gameSettings.keyBindPerformance.isPressed()) {
+			this.displayGuiScreen(new GuiPerformanceSettings(this.currentScreen, this.gameSettings));
 		}
 
 		while (this.gameSettings.keyBindSwapHands.isPressed()) {

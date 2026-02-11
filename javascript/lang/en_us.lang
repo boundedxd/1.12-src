@@ -379,6 +379,7 @@ options.sounds=Music & Sounds...
 options.sounds.title=Music & Sound Options
 options.languageWarning=Language translations may not be 100%% accurate
 options.videoTitle=Video Settings
+options.performanceTitle=Performance Settings
 options.customizeTitle=Customize World Settings
 options.music=Music
 options.sound=Sound

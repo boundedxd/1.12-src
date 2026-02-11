@@ -699,14 +699,42 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	 * Recompute a random value that is applied to block color in updateLightmap()
 	 */
 	private void updateTorchFlicker() {
+		if (this.mc != null && !this.mc.gameSettings.lighting) {
+		    return;
+		}
+
 		this.torchFlickerDX = (float) ((double) this.torchFlickerDX
-				+ (Math.random() - Math.random()) * Math.random() * Math.random());
+			+ (Math.random() - Math.random()) * Math.random() * Math.random());
 		this.torchFlickerDX = (float) ((double) this.torchFlickerDX * 0.9D);
 		this.torchFlickerX += this.torchFlickerDX - this.torchFlickerX;
 		this.lightmapUpdateNeeded = true;
 	}
 
 	private void updateLightmap(float partialTicks) {
+		if (this.mc != null && !this.mc.gameSettings.lighting) {
+		    if (this.lightmapColors != null) {
+			int full = 255 << 24 | 255 | 255 << 8 | 255 << 16;
+			for (int i = 0; i < this.lightmapColors.length; ++i) {
+			    this.lightmapColors[i] = full;
+			}
+			this.lightmapTexture.updateDynamicTexture();
+			GlStateManager.setActiveTexture(OpenGlHelper.lightmapTexUnit);
+			this.mc.getTextureManager().bindTexture(this.locationLightMap);
+			EaglercraftGPU.glTexParameteri(RealOpenGLEnums.GL_TEXTURE_2D, RealOpenGLEnums.GL_TEXTURE_MIN_FILTER,
+				RealOpenGLEnums.GL_NEAREST);
+			EaglercraftGPU.glTexParameteri(RealOpenGLEnums.GL_TEXTURE_2D, RealOpenGLEnums.GL_TEXTURE_MAG_FILTER,
+				RealOpenGLEnums.GL_NEAREST);
+			EaglercraftGPU.glTexParameteri(RealOpenGLEnums.GL_TEXTURE_2D, RealOpenGLEnums.GL_TEXTURE_WRAP_S,
+				RealOpenGLEnums.GL_CLAMP_TO_EDGE);
+			EaglercraftGPU.glTexParameteri(RealOpenGLEnums.GL_TEXTURE_2D, RealOpenGLEnums.GL_TEXTURE_WRAP_T,
+				RealOpenGLEnums.GL_CLAMP_TO_EDGE);
+			GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit);
+		    }
+
+		    this.lightmapUpdateNeeded = false;
+		    return;
+		}
+
 		if (this.lightmapUpdateNeeded) {
 			World world = this.mc.world;
 

@@ -1,3 +1,3 @@
 #!/bin/sh
 chmod +x gradlew
-./gradlew generateWasmGC
+./gradlew generateWasmGC --no-daemon
