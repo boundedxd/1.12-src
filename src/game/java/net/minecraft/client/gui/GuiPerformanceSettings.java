@@ -13,7 +13,9 @@ public class GuiPerformanceSettings extends GuiScreen {
 	/** An array of all performance options. */
 	private static final GameSettings.Options[] PERFORMANCE_OPTIONS = new GameSettings.Options[] {
 			GameSettings.Options.LIGHTING, GameSettings.Options.BLUR, GameSettings.Options.OPTIMIZE_SLABS,
-			GameSettings.Options.WATER_PARTICLE_ANIMATION, GameSettings.Options.DISABLE_ALL_PARTICLES };
+			GameSettings.Options.WATER_PARTICLE_ANIMATION, GameSettings.Options.DISABLE_ALL_PARTICLES,
+			GameSettings.Options.OPTIMIZE_PLAYERS, GameSettings.Options.ANIMATION_ENCHANTMENT,
+			GameSettings.Options.ENABLE_GLINT };
 
 	public GuiPerformanceSettings(GuiScreen parentScreenIn, GameSettings gameSettingsIn) {
 		this.parentGuiScreen = parentScreenIn;
@@ -26,12 +28,26 @@ public class GuiPerformanceSettings extends GuiScreen {
 	 * beforehand.
 	 */
 	public void initGui() {
-		this.screenTitle = I18n.format("options.performanceTitle", "Performance Settings");
+		this.screenTitle = I18n.format("options.performanceTitle");
 		this.buttonList.clear();
 		this.buttonList.add(new GuiButton(200, this.width / 2 - 100, this.height - 27, I18n.format("gui.done")));
+		this.buttonList.add(new GuiButton(201, this.width / 2 - 100, this.height - 50, I18n.format("options.animations")));
 
-		this.optionsRowList = new GuiOptionsRowList(this.mc, this.width, this.height, 32, this.height - 32, 25,
+		this.optionsRowList = new GuiOptionsRowList(this.mc, this.width, this.height, 32, this.height - 55, 25,
 				PERFORMANCE_OPTIONS);
+	}
+
+	protected void actionPerformed(GuiButton button) throws IOException {
+		if (button.enabled) {
+			if (button.id == 200) {
+				this.mc.gameSettings.saveOptions();
+				this.mc.displayGuiScreen(this.parentGuiScreen);
+			}
+			if (button.id == 201) {
+				this.mc.gameSettings.saveOptions();
+				this.mc.displayGuiScreen(new GuiAnimationSettings(this, this.guiGameSettings));
+			}
+		}
 	}
 
 	/**
@@ -59,14 +75,6 @@ public class GuiPerformanceSettings extends GuiScreen {
 	 * Called by the controls from the buttonList when activated. (Mouse pressed for
 	 * buttons)
 	 */
-	protected void actionPerformed(GuiButton button) throws IOException {
-		if (button.enabled) {
-			if (button.id == 200) {
-				this.mc.gameSettings.saveOptions();
-				this.mc.displayGuiScreen(this.parentGuiScreen);
-			}
-		}
-	}
 
 	/**
 	 * Called when the mouse is clicked. Args: mouseX, mouseY, clickedButton

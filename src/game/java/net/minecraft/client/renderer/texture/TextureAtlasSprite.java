@@ -181,6 +181,10 @@ public class TextureAtlasSprite {
 		if (this.iconName.contains("water") && !Minecraft.getMinecraft().gameSettings.waterParticleAnimation) {
 			return;
 		}
+
+		if (this.iconName.contains("furnace") && !Minecraft.getMinecraft().gameSettings.animationFurnace) {
+			return;
+		}
 		
 		++this.tickCounter;
 

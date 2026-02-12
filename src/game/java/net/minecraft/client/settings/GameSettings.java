@@ -194,6 +194,10 @@ public class GameSettings {
 	public boolean optimizeSlabs = false;
 	public boolean waterParticleAnimation = true;
 	public boolean disableAllParticles = false;
+	public boolean optimizePlayers = false;
+	public boolean animationFurnace = true;
+	public boolean animationEnchantment = true;
+	public boolean enableGlint = true;
 	
 	public boolean customItemsOF = true;
 
@@ -508,6 +512,22 @@ public class GameSettings {
 		if (settingsOption == GameSettings.Options.DISABLE_ALL_PARTICLES) {
 			this.disableAllParticles = !this.disableAllParticles;
 		}
+
+		if (settingsOption == GameSettings.Options.OPTIMIZE_PLAYERS) {
+			this.optimizePlayers = !this.optimizePlayers;
+		}
+
+		if (settingsOption == GameSettings.Options.ANIMATION_FURNACE) {
+			this.animationFurnace = !this.animationFurnace;
+		}
+
+		if (settingsOption == GameSettings.Options.ANIMATION_ENCHANTMENT) {
+			this.animationEnchantment = !this.animationEnchantment;
+		}
+
+		if (settingsOption == GameSettings.Options.ENABLE_GLINT) {
+			this.enableGlint = !this.enableGlint;
+		}
 		
 		if (settingsOption == GameSettings.Options.OF_CUSTOM_ITEMS) {
 			this.customItemsOF = !this.customItemsOF;
@@ -599,6 +619,14 @@ public class GameSettings {
 			return this.waterParticleAnimation;
 		case DISABLE_ALL_PARTICLES:
 			return this.disableAllParticles;
+		case OPTIMIZE_PLAYERS:
+			return this.optimizePlayers;
+		case ANIMATION_FURNACE:
+			return this.animationFurnace;
+		case ANIMATION_ENCHANTMENT:
+			return this.animationEnchantment;
+		case ENABLE_GLINT:
+			return this.enableGlint;
 		case OF_CUSTOM_ITEMS:
 			return this.customItemsOF;
 		default:
@@ -1031,6 +1059,26 @@ public class GameSettings {
 					this.disableAllParticles = "true".equals(s2);
 				}
 
+				if ("optimizePlayers".equals(s1)) {
+					this.optimizePlayers = "true".equals(s2);
+				}
+
+				if ("animationFurnace".equals(s1)) {
+					this.animationFurnace = "true".equals(s2);
+				}
+
+				if ("animationEnchantment".equals(s1)) {
+					this.animationEnchantment = "true".equals(s2);
+				}
+
+				if ("enableGlint".equals(s1)) {
+					this.enableGlint = "true".equals(s2);
+				}
+				
+				if ("customItemsOF".equals(s1)) {
+					this.customItemsOF = "true".equals(s2);
+				}
+
 					for (KeyBinding keybinding : this.keyBindings) {
 						if (s1.equals("key_" + keybinding.getKeyDescription())) {
 							keybinding.setKeyCode(Integer.parseInt(s2));
@@ -1182,6 +1230,10 @@ public class GameSettings {
 			printwriter.println("optimizeSlabs:" + this.optimizeSlabs);
 			printwriter.println("waterParticleAnimation:" + this.waterParticleAnimation);
 			printwriter.println("disableAllParticles:" + this.disableAllParticles);
+			printwriter.println("optimizePlayers:" + this.optimizePlayers);
+			printwriter.println("animationFurnace:" + this.animationFurnace);
+			printwriter.println("animationEnchantment:" + this.animationEnchantment);
+			printwriter.println("enableGlint:" + this.enableGlint);
 			printwriter.println("customItemsOF:" + this.customItemsOF);
 
 			for (KeyBinding keybinding : this.keyBindings) {
@@ -1313,6 +1365,10 @@ public class GameSettings {
 		OPTIMIZE_SLABS("options.optimizeSlabs", false, true),
 		WATER_PARTICLE_ANIMATION("options.waterParticleAnimation", false, true),
 		DISABLE_ALL_PARTICLES("options.disableAllParticles", false, true),
+		OPTIMIZE_PLAYERS("options.optimizePlayers", false, true),
+		ANIMATION_FURNACE("options.animationFurnace", false, true),
+		ANIMATION_ENCHANTMENT("options.animationEnchantment", false, true),
+		ENABLE_GLINT("options.enableGlint", false, true),
 		OF_CUSTOM_ITEMS("options.customItemsOF", false, true);
 
 		// NARRATOR("options.narrator", false, false),

@@ -4131,3 +4131,10 @@ eaglercraft.addServer.hideAddr=Hide Addr
 eaglercraft.addServer.enableCookies=Cookies
 eaglercraft.addServer.enableCookies.enabled=Enabled
 eaglercraft.addServer.enableCookies.disabled=Disabled
+
+options.animationsTitle=Animation Settings
+options.animations=Animations...
+options.optimizePlayers=Optimize Players
+options.animationFurnace=Furnace Animation
+options.animationEnchantment=Enchantment Animation
+options.enableGlint=Item Glint

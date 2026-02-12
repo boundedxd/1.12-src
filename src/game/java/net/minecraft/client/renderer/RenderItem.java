@@ -157,6 +157,9 @@ public class RenderItem implements IResourceManagerReloadListener {
 	}
 
 	private void func_191966_a(IBakedModel p_191966_1_) {
+		if (!Minecraft.getMinecraft().gameSettings.enableGlint) {
+			return;
+		}
 		if (!Config.isCustomItems() || CustomItems.isUseGlint()) {
 			GlStateManager.depthMask(false);
 			GlStateManager.depthFunc(514);

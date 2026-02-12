@@ -1,6 +1,7 @@
 package net.minecraft.client.renderer.tileentity;
 
 import net.lax1dude.eaglercraft.opengl.GlStateManager;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.ModelBook;
 import net.minecraft.entity.Entity;
 import net.minecraft.tileentity.TileEntityEnchantmentTable;
@@ -15,6 +16,9 @@ public class TileEntityEnchantmentTableRenderer extends TileEntitySpecialRendere
 
 	public void func_192841_a(TileEntityEnchantmentTable p_192841_1_, double p_192841_2_, double p_192841_4_,
 			double p_192841_6_, float p_192841_8_, int p_192841_9_, float p_192841_10_) {
+		if (!Minecraft.getMinecraft().gameSettings.animationEnchantment) {
+			return;
+		}
 		GlStateManager.pushMatrix();
 		GlStateManager.translate((float) p_192841_2_ + 0.5F, (float) p_192841_4_ + 0.75F, (float) p_192841_6_ + 0.5F);
 		float f = (float) p_192841_1_.tickCount + p_192841_8_;

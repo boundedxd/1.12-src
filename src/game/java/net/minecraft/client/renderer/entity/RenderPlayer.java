@@ -1,6 +1,7 @@
 package net.minecraft.client.renderer.entity;
 
 import net.lax1dude.eaglercraft.opengl.GlStateManager;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelBiped;
@@ -87,11 +88,12 @@ public class RenderPlayer extends RenderLivingBase<AbstractClientPlayer> {
 			modelplayer.bipedHeadwear.showModel = clientPlayer.isWearing(EnumPlayerModelParts.HAT);
 			if (!zombieModel) {
 				ModelPlayer modelplayer_ = (ModelPlayer) modelplayer;
-				modelplayer_.bipedBodyWear.showModel = clientPlayer.isWearing(EnumPlayerModelParts.JACKET);
-				modelplayer_.bipedLeftLegwear.showModel = clientPlayer.isWearing(EnumPlayerModelParts.LEFT_PANTS_LEG);
-				modelplayer_.bipedRightLegwear.showModel = clientPlayer.isWearing(EnumPlayerModelParts.RIGHT_PANTS_LEG);
-				modelplayer_.bipedLeftArmwear.showModel = clientPlayer.isWearing(EnumPlayerModelParts.LEFT_SLEEVE);
-				modelplayer_.bipedRightArmwear.showModel = clientPlayer.isWearing(EnumPlayerModelParts.RIGHT_SLEEVE);
+				boolean flag = !Minecraft.getMinecraft().gameSettings.optimizePlayers;
+				modelplayer_.bipedBodyWear.showModel = flag && clientPlayer.isWearing(EnumPlayerModelParts.JACKET);
+				modelplayer_.bipedLeftLegwear.showModel = flag && clientPlayer.isWearing(EnumPlayerModelParts.LEFT_PANTS_LEG);
+				modelplayer_.bipedRightLegwear.showModel = flag && clientPlayer.isWearing(EnumPlayerModelParts.RIGHT_PANTS_LEG);
+				modelplayer_.bipedLeftArmwear.showModel = flag && clientPlayer.isWearing(EnumPlayerModelParts.LEFT_SLEEVE);
+				modelplayer_.bipedRightArmwear.showModel = flag && clientPlayer.isWearing(EnumPlayerModelParts.RIGHT_SLEEVE);
 			}
 			modelplayer.isSneak = clientPlayer.isSneaking();
 			ModelBiped.ArmPose modelbiped$armpose = ModelBiped.ArmPose.EMPTY;
